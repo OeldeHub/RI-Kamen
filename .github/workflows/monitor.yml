@@ -77,3 +77,19 @@ jobs:
             last_email_hash.txt
             last_run_slots.json
           key: kamen-ratsinfo-monitor-state-${{ github.run_id }}
+
+  # GitHub schaltet geplante Workflows in öffentlichen Repos ab, wenn 60 Tage
+  # lang kein Commit kommt. Dieser Job aktiviert den Workflow bei jedem Lauf
+  # über die GitHub-API neu und setzt die Frist damit zurück. Dummy-Commits
+  # sind nicht nötig. Ein von Hand deaktivierter Workflow startet gar nicht
+  # erst und bleibt deshalb aus.
+  keepalive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - name: Workflow aktiv halten
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api --method PUT "repos/${GITHUB_REPOSITORY}/actions/workflows/monitor.yml/enable"

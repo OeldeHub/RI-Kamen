@@ -172,6 +172,20 @@ mehr nötig.
 > **Hinweis:** GitHub Actions führt geplante Jobs manchmal mit einigen Minuten
 > Verzögerung aus.
 
+### Schutz vor der 60-Tage-Abschaltung
+
+GitHub schaltet geplante Workflows in öffentlichen Repos ab, wenn 60 Tage lang
+kein Commit kommt. Der Job `keepalive` in `monitor.yml` verhindert das: Er
+aktiviert den Workflow bei jedem Lauf über die GitHub-API neu und setzt die
+Frist damit zurück. Dummy-Commits sind dafür nicht nötig.
+
+Ist der Workflow trotzdem abgeschaltet (GitHub schickt dann eine Mail mit
+„has been disabled“), schaltest du ihn so wieder ein:
+
+1. Im Repository auf **Actions**
+2. Links **„Ratsinfo Kamen Monitor"** auswählen
+3. Oben auf **„Enable workflow"** klicken
+
 ---
 
 ## Beispiel-E-Mail
